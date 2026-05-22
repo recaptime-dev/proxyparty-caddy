@@ -1,7 +1,10 @@
 {
 	# This email address is used only for TLS certificate issuance,
 	# please do not send support requests there.
-	email proxyparty-support@lorebooks.wiki
+	#email proxyparty-support@lorebooks.wiki
+	# Due to ratelimit related errors on Let's Encrypt, we have to use
+	# @ajhalili2006's email address at Recap Time Squad HQ in the meanwhile.
+	email ajhalili2006@crew.recaptime.dev
 
 	storage s3 {
 		host {$CF_R2_ACCOUNT_ENDPOINT}
@@ -50,18 +53,18 @@ http://localhost:4208 {
 # By default, we serve the parking page for all domains that are not explicitly handled.
 # To prevent abuse, we have an API service that checks if the domain is registered with
 # us before doing the TLS certificate issue request behind the scenes.
-https:// {
-	tls {
-		on_demand
-	}
-
-	handle {
-		root * ./pages/parking.lorebooks.wiki
-		encode gzip
-		try_files {path} /index.html
-		file_server
-	}
-}
+#https:// {
+#	tls {
+#		on_demand
+#	}
+#
+#	handle {
+#		root * ./pages/parking.lorebooks.wiki
+#		encode gzip
+#		try_files {path} /index.html
+#		file_server
+#	}
+#}
 
 # Import all the Caddyfiles in the projects subdirectory
 import "./projects/*.Caddyfile"
