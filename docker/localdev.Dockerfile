@@ -4,7 +4,7 @@ FROM caddy:2-builder-alpine as builder
 # always build the latest Caddy version with plugins
 ARG CADDY_VERSION=latest
 
-RUN xcaddy build ${CADDY_VERSION}} \
+RUN xcaddy build ${CADDY_VERSION} \
       --with github.com/caddy-dns/cloudflare \
       #--with github.com/caddy-dns/vercel \
       --with github.com/caddy-dns/netlify \
