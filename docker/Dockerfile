@@ -16,7 +16,7 @@ RUN xcaddy build ${CADDY_VERSION} \
 
 FROM caddy:alpine
 
-COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+COPY --from=builder /go/bin/caddy /usr/bin/caddy
 
 # image metadata stuff
 LABEL org.opencontainers.image.title='Caddy-based proxyparty server for Recap Time Squad HQ' \

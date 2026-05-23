@@ -16,7 +16,7 @@ RUN xcaddy build ${CADDY_VERSION} \
 
 FROM caddy:2-alpine
 
-COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+COPY --from=builder /go/bin/caddy /usr/bin/caddy
 
 VOLUME [ "/out" ]
 ENTRYPOINT [ "/bin/cp" ]
